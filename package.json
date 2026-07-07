@@ -1,0 +1,13 @@
+{
+  "name": "quote-builder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve public",
+    "check": "node --check public/app.js"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

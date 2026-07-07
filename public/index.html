@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Builder</title>
+  <meta name="description" content="Fill one form, get a client-ready freelance proposal. Print it to PDF from your browser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header no-print">
+    <div>
+      <h1>Quote Builder</h1>
+      <p class="app-tagline">Fill the form, check the preview, print to PDF. Nothing is saved: refreshing the page clears everything.</p>
+    </div>
+    <div class="print-controls">
+      <button type="button" id="print-button" class="primary-button">Print to PDF</button>
+      <p class="print-hint">For a clean PDF, uncheck "Headers and footers" in the print dialog.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <form class="form-panel no-print" id="proposal-form" autocomplete="off">
+
+      <fieldset>
+        <legend>Client &amp; project</legend>
+        <label>
+          Client name
+          <input type="text" id="client-name" placeholder="Harbourline Fitness">
+        </label>
+        <label>
+          Project title
+          <input type="text" id="project-title" placeholder="Online class-booking system">
+        </label>
+        <label>
+          Project overview
+          <textarea id="project-overview" rows="6" placeholder="What the client needs, what you will deliver, and the outcome they can expect."></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Quote</legend>
+        <label class="inline-field">
+          Currency
+          <input type="text" id="currency" value="USD" size="5">
+        </label>
+        <div id="line-items" class="row-list"></div>
+        <button type="button" class="add-button" data-add="line-item">+ Add line item</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Timeline</legend>
+        <div id="milestones" class="row-list"></div>
+        <button type="button" class="add-button" data-add="milestone">+ Add milestone</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>About you &amp; contact</legend>
+        <label>
+          Your name
+          <input type="text" id="your-name" placeholder="Alex Chen">
+        </label>
+        <label>
+          Your title
+          <input type="text" id="your-title" placeholder="Full-stack developer">
+        </label>
+        <label>
+          About me
+          <textarea id="about-me" rows="5"></textarea>
+        </label>
+        <label>
+          Email
+          <input type="email" id="contact-email" placeholder="you@example.com">
+        </label>
+        <label>
+          Phone (optional)
+          <input type="text" id="contact-phone">
+        </label>
+        <label>
+          Website (optional)
+          <input type="text" id="contact-website">
+        </label>
+      </fieldset>
+
+    </form>
+
+    <div class="preview-panel" id="preview" aria-live="polite"></div>
+  </main>
+
+  <template id="line-item-template">
+    <div class="row line-item-row">
+      <input type="text" class="li-desc" placeholder="API design &amp; data model">
+      <input type="number" class="li-hours" placeholder="Hours" min="0" step="0.5">
+      <input type="number" class="li-rate" placeholder="Rate" min="0" step="1">
+      <button type="button" class="remove-button" data-remove-row aria-label="Remove line item">&times;</button>
+    </div>
+  </template>
+
+  <template id="milestone-template">
+    <div class="row milestone-row">
+      <div class="row-top">
+        <input type="text" class="ms-title" placeholder="Milestone, e.g. Booking &amp; waitlist API">
+        <input type="text" class="ms-timeframe" placeholder="Week 1&ndash;2">
+        <button type="button" class="remove-button" data-remove-row aria-label="Remove milestone">&times;</button>
+      </div>
+      <input type="text" class="ms-summary" placeholder="What gets delivered at this milestone">
+    </div>
+  </template>
+
+  <footer class="site-footer no-print">
+    <p>
+      Built by Justin Choi. I build APIs and web apps for small businesses.
+      <a href="mailto:justin.choi.developer+quotebuilder@gmail.com">justin.choi.developer+quotebuilder@gmail.com</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
