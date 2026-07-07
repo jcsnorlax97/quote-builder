@@ -2,12 +2,6 @@
 
 /* ---------- Default copy (follows identity/voice-and-tone.md) ---------- */
 
-const DEFAULT_ABOUT_ME =
-  'I am a full-stack developer who builds booking systems, dashboards, and ' +
-  'APIs for small businesses. I work remotely, keep scope and budget visible ' +
-  'at every milestone, and send one clear progress update each week. You ' +
-  'will always know where the project stands.';
-
 const TERMS = {
   intro: 'These terms keep the project predictable for both sides.',
   sections: [
@@ -282,8 +276,6 @@ function addRow(kind) {
 /* ---------- Wire up ---------- */
 
 function init() {
-  document.getElementById('about-me').value = DEFAULT_ABOUT_ME;
-
   addRow('line-item');
   addRow('milestone');
 
